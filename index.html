@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AERO HOST PRO // v4.5 Ultra Cloud & Bot Hosting</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-0: #02040a;
+      --bg-1: #040916;
+      --bg-glass: rgba(7, 15, 34, 0.82);
+      --bg-card: rgba(10, 21, 46, 0.74);
+      --bg-card-hover: rgba(14, 30, 64, 0.92);
+      --bg-input: rgba(3, 8, 19, 0.94);
+      --border: rgba(56, 189, 248, 0.18);
+      --border-bright: rgba(56, 189, 248, 0.52);
+      --blue: #2563eb;
+      --blue-bright: #3b82f6;
+      --sky: #38bdf8;
+      --cyan: #06b6d4;
+      --indigo: #6366f1;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --txt: #f0f7ff;
+      --sub: #94aec9;
+      --dim: #546e8a;
+      --grad: linear-gradient(135deg, #38bdf8 0%, #3b82f6 52%, #6366f1 100%);
+      --glow: 0 0 26px rgba(56, 189, 248, 0.24), 0 0 54px rgba(37, 99, 235, 0.16);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(186, 230, 253, 0.08);
+      --r-xl: 22px;
+      --r-lg: 16px;
+      --r-md: 12px;
+      --r-sm: 9px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-0);
+      color: var(--txt);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .fx-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 65% 45% at 12% 5%, rgba(37, 99, 235, 0.28), transparent 65%),
+        radial-gradient(ellipse 55% 42% at 88% 12%, rgba(56, 189, 248, 0.22), transparent 65%),
+        radial-gradient(ellipse 70% 45% at 50% 100%, rgba(99, 102, 241, 0.16), transparent 70%),
+        linear-gradient(180deg, #02040a 0%, #050b18 55%, #02040a 100%);
+      transform: translateZ(0);
+    }
+
+    .fx-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: radial-gradient(circle at 50% 30%, #000 35%, transparent 88%);
+      pointer-events: none;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .hidden { display: none !important; }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(3, 8, 19, 0.7); }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--sky), var(--blue)); border-radius: 999px; }
+
+    /* Tugmalar va Inputlar */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: var(--r-md);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-blue {
+      background: var(--grad);
+      color: #ffffff;
+      border-color: rgba(186, 230, 253, 0.42);
+      box-shadow: var(--glow);
+    }
+    .btn-blue:hover { filter: brightness(1.1); }
+    .btn-glass {
+      background: rgba(12, 25, 52, 0.85);
+      color: var(--txt);
+      border-color: var(--border);
+    }
+    .btn-glass:hover { border-color: var(--sky); color: var(--sky); }
+    .btn-ok {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.38);
+    }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); color: #fff; }
+    .btn-xs { padding: 6px 10px; font-size: 11.5px; border-radius: var(--r-sm); }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--sub); }
+    .ctrl {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      color: var(--txt);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .ctrl:focus { border-color: var(--sky); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
+    textarea.ctrl { min-height: 180px; resize: vertical; line-height: 1.5; }
+
+    /* Auth Ekrani */
+    .auth-box {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--r-xl);
+      padding: 30px 24px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8), var(--glow);
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 10%; right: 10%; height: 2px;
+      background: var(--grad);
+      box-shadow: 0 0 18px var(--sky);
+    }
+    .ver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-bright);
+      color: var(--sky);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--sky);
+      box-shadow: 0 0 10px var(--sky);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } }
+
+    /* Asosiy Layout */
+    .app-shell { display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; }
+
+    .sidebar {
+      background: var(--bg-glass);
+      border-right: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px 14px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16.5px; }
+    .brand-ico {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--grad);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; color: #fff;
+      box-shadow: var(--glow);
+    }
+    .brand-logo span { color: var(--sky); }
+
+    .menu-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--dim);
+      padding: 10px 10px 4px;
+    }
+    .m-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9.5px 12px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--sub);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .m-btn:hover { background: rgba(56, 189, 248, 0.08); color: var(--txt); }
+    .m-btn.active {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.22), rgba(37, 99, 235, 0.06));
+      border-color: var(--border-bright);
+      color: var(--sky);
+      box-shadow: inset 3px 0 0 var(--sky);
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 22px;
+      background: rgba(3, 8, 20, 0.86);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--sub);
+    }
+    .pill strong { color: var(--sky); }
+
+    .content { max-width: 1220px; width: 100%; margin: 0 auto; padding: 22px; padding-bottom: 90px; }
+
+    .head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .head-row h1 {
+      font-size: 23px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, #bae6fd, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .head-row p { font-size: 13px; color: var(--sub); margin-top: 3px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 18px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .card:hover { border-color: var(--border-bright); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--sub); margin-bottom: 10px; }
+    .kpi { font-size: 24px; font-weight: 800; color: var(--sky); text-shadow: 0 0 18px rgba(56, 189, 248, 0.3); }
+
+    /* Bot Kartochkalari */
+    .bot-item {
+      background: rgba(6, 13, 28, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bot-item:hover { border-color: var(--sky); }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tag-run { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .tag-stop { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .tag-ver { background: rgba(56, 189, 248, 0.14); color: var(--sky); border: 1px solid var(--border-bright); }
+
+    /* Progress bar */
+    .bar-bg { width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .bar-fill { height: 100%; background: var(--grad); border-radius: 99px; transition: width 0.3s ease; }
+
+    /* Terminal Console */
+    .term {
+      background: #02050d;
+      border: 1px solid var(--border-bright);
+      border-radius: var(--r-md);
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #bae6fd;
+      height: 250px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    /* Tarif kartalari */
+    .plan-card {
+      background: linear-gradient(165deg, rgba(13, 27, 58, 0.9), rgba(5, 11, 24, 0.95));
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .plan-card.active-plan { border-color: var(--sky); box-shadow: var(--shadow), var(--glow); }
+
+    /* Jadval */
+    .tbl-box { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 10px 11px; border-bottom: 1px solid rgba(56, 189, 248, 0.1); text-align: left; }
+    th { font-size: 11px; text-transform: uppercase; color: var(--dim); }
+
+    /* Mobil Pastki Menyu */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 50;
+      background: rgba(4, 10, 24, 0.95);
+      border-top: 1px solid var(--border-bright);
+      backdrop-filter: blur(20px);
+      padding: 6px 4px;
+      justify-content: space-around;
+    }
+    .dock-btn {
+      background: none;
+      border: none;
+      color: var(--sub);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .dock-btn.active { color: var(--sky); background: rgba(56, 189, 248, 0.14); }
+
+    .toast-wrap { position: fixed; right: 16px; top: 16px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background: rgba(7, 17, 38, 0.97);
+      border: 1px solid var(--sky);
+      color: var(--txt);
+      padding: 10px 14px;
+      border-radius: var(--r-md);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--glow);
+      animation: pop 0.16s ease;
+    }
+    .toast.err { border-color: var(--err); color: #fecaca; }
+    @keyframes pop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mobile-dock { display: flex; }
+      .content { padding: 15px 12px 88px; }
+      .topbar { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fx-bg"></div>
+  <div class="fx-grid"></div>
+  <div class="toast-wrap" id="toasts"></div>
+
+  <!-- KIRISH OYNASI -->
+  <section id="screen-auth" class="auth-box">
+    <div class="auth-card">
+      <div class="ver-pill"><span class="pulse-dot"></span> ENGINE v4.5 TURBO · UVLOOP</div>
+      <h1 style="font-size:27px;font-weight:800;line-height:1.15;margin-bottom:8px;">
+        AERO <span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">HOST PRO</span>
+      </h1>
+      <p style="font-size:13px;color:var(--sub);line-height:1.55;margin-bottom:18px;">
+        Telegram botlar, Mini App va veb-skriptlarni tezkor NVMe serverlarda boshqaring. Fayl menejer, jonli konsol va 1-klik versiya almashtirish.
+      </p>
+      <form id="login-form">
+        <div class="field">
+          <label>Ismingiz</label>
+          <input id="in-name" type="text" class="ctrl" value="Bekhruz" required />
+        </div>
+        <div class="field">
+          <label>Telegram Username</label>
+          <input id="in-tg" type="text" class="ctrl" value="@bhrz_x" required />
+        </div>
+        <button type="submit" class="btn btn-blue" style="width:100%;">⚡ Hosting panelga kirish</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ASOSIY PANEL -->
+  <div id="screen-app" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <div class="brand-ico">⚡</div>
+          <div>AERO<span>HOST</span></div>
+        </div>
+        <span class="tag tag-ver mono">v4.5</span>
+      </div>
+
+      <div class="menu-lbl">Server & Botlar</div>
+      <button class="m-btn active" data-go="dash">📊 Boshqaruv markazi</button>
+      <button class="m-btn" data-go="bots">🤖 Botlar & Versiya</button>
+      <button class="m-btn" data-go="deploy">🚀 Yangi Bot Qo‘shish</button>
+      <button class="m-btn" data-go="templates">📦 Tayyor Shablonlar</button>
+
+      <div class="menu-lbl">Dasturchi Vositalari</div>
+      <button class="m-btn" data-go="files">📂 Fayl Menejer & Kod</button>
+      <button class="m-btn" data-go="env">🔐 .ENV O‘zgaruvchilar</button>
+      <button class="m-btn" data-go="logs">💻 Jonli Terminal & Log</button>
+
+      <div class="menu-lbl">Moliya & Admin</div>
+      <button class="m-btn" data-go="plans">💎 Tariflar (NVMe)</button>
+      <button class="m-btn" data-go="wallet">💳 Balans & Promo</button>
+      <button class="m-btn" data-go="admin" id="nav-admin">🛠 Admin Panel</button>
+
+      <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);">
+        <button type="button" class="btn btn-danger btn-xs" id="logout-btn" style="width:100%;">🚪 Chiqish</button>
+      </div>
+    </aside>
+
+    <div>
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="tag tag-run mono">● PING: 3ms</span>
+          <span class="mono" style="font-size:11.5px;color:var(--sub);" id="top-engine">Runtime: Python 3.12 · aiogram 3.15</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="pill">💳 Balans: <strong id="top-bal">0 so'm</strong></div>
+          <div class="pill">👤 <strong id="top-user">Bekhruz</strong></div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="maint-banner" class="hidden" style="background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fde68a;padding:11px 14px;border-radius:12px;margin-bottom:16px;font-size:13px;">
+          🔧 <b>Texnik ishlar rejimi yoqilgan.</b> Yangi server yaratish vaqtincha cheklangan.
+        </div>
+
+        <!-- 1. DASHBOARD -->
+        <section id="tab-dash" class="tab-sec">
+          <div class="head-row">
+            <div>
+              <h1>⚡ Boshqaruv Markazi</h1>
+              <p>Server resurslari, faol botlar va tezkor boshqaruv.</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-glass btn-xs" onclick="restartAllBots()">🔄 Barchasini Restart</button>
+              <button type="button" class="btn btn-blue" onclick="switchTab('deploy')">+ Yangi Bot Deploy</button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-top"><span>Faol Botlar</span><span>🤖</span></div>
+              <div class="kpi" id="kpi-bots">0 / 0</div>
+              <div style="font-size:12px;color:var(--sub);margin-top:5px;">24/7 uzluksiz uptime</div>
+            </div>
+            <div class="card">
+              <div class="card-top"><span>RAM & CPU Yuklanish</span><span>🚀</span></div>
+              <div class="kpi mono" id="kpi-load">148 MB / 2 GB</div>
+              <div class="bar-bg"><div class="bar-fill" style="width:18%;"></div></div>
+            </div>
+            <div class="card">
+              <div class="card-top"><span>Joriy Tarif</span><span>💎</span></div>
+              <div class="kpi" id="kpi-plan">TURBO PRO</div>
+              <div style="font-size:12px;color:#34d399;margin-top:5px;">NVMe SSD · DDoS Shield</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <span>Ishlab turgan botlar</span>
+              <button class="btn btn-glass btn-xs" onclick="switchTab('bots')">Barchasi →</button>
+            </div>
+            <div id="dash-bot-list"></div>
+          </div>
+        </section>
+
+        <!-- 2. BOTLAR & VERSIYA O'ZGARTIRISH -->
+        <section id="tab-bots" class="tab-sec hidden">
+          <div class="head-row">
+            <div>
+              <h1>🤖 Botlar & Versiya Boshqaruvi</h1>
+              <p>Start/Stop, qayta yuklash, kodga o‘tish va Python/Node versiyasini 1 bosishda almashtirish.</p>
+            </div>
+            <button type="button" class="btn btn-blue" onclick="switchTab('deploy')">+ Yangi Bot</button>
+          </div>
+          <div id="full-bot-list"></div>
+        </section>
+
+        <!-- 3. YANGI BOT DEPLOY -->
+        <section id="tab-deploy" class="tab-sec hidden">
+          <div class="head-row">
+            <div>
+              <h1>🚀 Tezkor Bot Deploy</h1>
+              <p>Bot tokeni va dvigatel versiyasini tanlab 3 soniyada serverga joylang.</p>
+            </div>
+          </div>
+          <div class="card" style="max-width:580px;">
+            <form id="deploy-form">
+              <div class="field">
+                <label>Bot nomi</label>
+                <input id="b-name" type="text" class="ctrl" placeholder="Masalan: AeroStarsBot" required />
+              </div>
+              <div class="field">
+                <label>Bot Token (BotFather)</label>
+                <input id="b-token" type="text" class="ctrl mono" placeholder="9073162270:AAHH-..." required />
+              </div>
+              <div class="field">
+                <label>Dvigatel & Versiya tanlash</label>
+                <select id="b-ver" class="ctrl mono">
+                  <option value="Python 3.12 · aiogram 3.15 (Turbo)">Python 3.12 · aiogram 3.15 (Eng tez ⚡)</option>
+                  <option value="Python 3.11 · aiogram 2.25">Python 3.11 · aiogram 2.25</option>
+                  <option value="Python 3.12 · pyTelegramBotAPI 4.23">Python 3.12 · pyTelegramBotAPI 4.23</option>
+                  <option value="Python 3.12 · Telethon 1.37">Python 3.12 · Telethon 1.37</option>
+                  <option value="Node.js 22 LTS · GrammY 1.30">Node.js 22 LTS · GrammY 1.30</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Asosiy ishga tushirish fayli</label>
+                <input id="b-main" type="text" class="ctrl mono" value="bot.py" required />
+              </div>
+              <button type="submit" class="btn btn-blue" style="width:100%;">⚡ Serverga yuklash va ishga tushirish</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 4. TAYYOR SHABLONLAR -->
+        <section id="tab-templates" class="tab-sec hidden">
+          <div class="head-row">
+            <div>
+              <h1>📦 Tayyor Bot Shablonlari (1-Klik)</h1>
+              <p>Kod yozmasdan tayyor botlarni darhol serveringizga o‘rnating.</p>
+            </div>
+          </div>
+          <div class="grid-2" id="tpl-grid"></div>
+        </section>
+
+        <!-- 5. FAYL MENEJER & KOD MUHARRIRI -->
+        <section id="tab-files" class="tab-sec hidden">
+          <div class="head-row">
+            <div>
+              <h1>📂 Fayl Menejer & Kod Muharriri</h1>
+              <p>Serverdagi fayllarni tanlang, tahrirlang va saqlang.</p>
+            </div>
+            <button type="button" class="btn btn-glass btn-xs" id="new-file-btn">+ Yangi fayl</button>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-top"><span>Loyiha fayllari</span></div>
+              <div id="file-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-top">
+                <span class="mono" style="color:var(--sky);" id="editing-filename">bot.py</span>
+                <button type="button" class="btn btn-blue btn-xs" id="save-file-btn">💾 Saqlash & Restart</button>
+              </div>
+              <textarea id="code-editor" class="ctrl mono" spellcheck="false"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. .ENV O'ZGARUVCHILAR -->
+        <section id="tab-env" class="tab-sec hidden">
+          <div class="head-row">
+            <div>
+              <h1>🔐 .ENV Maxfiy O‘zgaruvchilar</h1>
+              <p>Token, API kalitlar va Admin ID larni xavfsiz saqlash.</p>
+            </div>
+          </div>
+          <div class="card" style="max-width:650px;">
+            <form id="env-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+              <input id="env-k" type="text" class="ctrl mono" placeholder="BOT_TOKEN" style="flex:1;min-width:140px;text-transform:uppercase;" required />
+              <input id="env-v" type="text" class="ctrl mono" placeholder="Qiymati..." style="flex:2;min-width:180px;" required />
+              <button type="submit" class="btn btn-blue">+ Qo‘shish</button>
+            </form>
+            <div id="env-list"></div>
+          </div>
+        </section>
+
+        <!-- 7. JONLI TERMINAL & LOG -->
+        <section id="tab-logs" class="tab-sec hidden">
+          <div class="head-row">
+            <div>
+              <h1>💻 Jonli Terminal & Loglar</h1>
+              <p>Bot konsoli va tezkor buyruqlar.</p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-glass btn-xs" onclick="runQuickCmd('pip install -U aiogram')">pip install</button>
+              <button type="button" class="btn btn-glass btn-xs" onclick="runQuickCmd('git pull origin main')">git pull</button>
+              <button type="button" class="btn btn-glass btn-xs" id="clear-log-btn">🧹 Tozalash</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="term" id="terminal-out"></div>
+            <form id="cmd-form" style="display:flex;gap:8px;margin-top:12px;">
+              <input id="cmd-inp" type="text" class="ctrl mono" placeholder="Buyruq yozing (masalan: python bot.py)..." />
+              <button type="submit" class="btn btn-blue">Run</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 8. TARIFLAR -->
+        <section id="tab-plans" class="tab-sec hidden">
+          <div class="head-row">
+            <div>
+              <h1>💎 Hosting Tariflari (Turbo NVMe)</h1>
+              <p>Yuqori tezlikdagi SSD disklar va ajratilgan CPU resurslari.</p>
+            </div>
+          </div>
+          <div class="grid-3" id="plans-grid"></div>
+        </section>
+
+        <!-- 9. BALANS & PROMO -->
+        <section id="tab-wallet" class="tab-sec hidden">
+          <div class="head-row">
+            <div>
+              <h1>💳 Balans To‘ldirish & Promo-kod</h1>
+              <p>Hisobni to‘ldiring yoki bonus promo-kod kiriting.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-top"><span>To‘lov kartasi</span><button class="btn btn-glass btn-xs" id="copy-card">📋 Nusxalash</button></div>
+              <div class="mono" style="font-size:18px;font-weight:700;color:var(--sky);margin:8px 0;" id="w-card">8600 0000 0000 0000</div>
+              <div style="font-size:13px;color:var(--sub);margin-bottom:14px;">Egasi: <strong id="w-holder">BEKHRUZ B.</strong></div>
+              <form id="pay-form">
+                <div class="field"><label>Summa (so‘m)</label><input id="pay-sum" type="number" class="ctrl" placeholder="35000" required /></div>
+                <div class="field"><label>Chek skrinshoti</label><input id="pay-file" type="file" class="ctrl" accept="image/*" required /></div>
+                <button type="submit" class="btn btn-blue" style="width:100%;">📤 Chek yuborish</button>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-top"><span>🎟 Promo-kod faollashtirish</span></div>
+              <p style="font-size:12.5px;color:var(--sub);margin-bottom:12px;">Sinov promo-kodi: <code class="mono" style="color:var(--sky);">HOST2026</code></p>
+              <form id="promo-form" style="display:flex;gap:8px;margin-bottom:18px;">
+                <input id="promo-inp" type="text" class="ctrl mono" placeholder="HOST2026" style="text-transform:uppercase;" required />
+                <button type="submit" class="btn btn-blue">Aktivlash</button>
+              </form>
+              <div class="card-top"><span>🔗 Referal havolangiz (10% bonus)</span></div>
+              <div style="display:flex;gap:8px;">
+                <input id="ref-inp" type="text" class="ctrl mono" readonly />
+                <button type="button" class="btn btn-glass" id="copy-ref">📋</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. ADMIN PANEL -->
+        <section id="tab-admin" class="tab-sec hidden">
+          <div class="head-row">
+            <div>
+              <h1>🛠 Admin Panel</h1>
+              <p>To‘lovlarni tasdiqlash, karta sozlama, default versiya va texnik ishlar.</p>
+            </div>
+            <button type="button" class="btn btn-danger btn-xs" id="tog-maint">🔧 Texnik ishlar rejimi</button>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-top"><span>🏦 Karta & Server Sozlama</span></div>
+              <div class="field"><label>Karta raqami</label><input id="adm-card" class="ctrl" /></div>
+              <div class="field"><label>Karta egasi</label><input id="adm-holder" class="ctrl" /></div>
+              <div class="field"><label>Default Engine Versiya</label><input id="adm-eng" class="ctrl mono" /></div>
+              <button type="button" class="btn btn-blue" id="save-adm-cfg">💾 Sozlamalarni saqlash</button>
+            </div>
+            <div class="card">
+              <div class="card-top"><span>💳 To‘lov cheklari</span></div>
+              <div id="adm-pay-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MOBIL PASTKI MENYU -->
+  <nav class="mobile-dock" id="mob-dock">
+    <button class="dock-btn active" data-go="dash">📊 Asosiy</button>
+    <button class="dock-btn" data-go="bots">🤖 Botlar</button>
+    <button class="dock-btn" data-go="files">📂 Fayllar</button>
+    <button class="dock-btn" data-go="logs">💻 Log</button>
+    <button class="dock-btn" data-go="wallet">💳 Balans</button>
+    <button class="dock-btn" data-go="admin">🛠 Admin</button>
+  </nav>
+
+  <script>
+    const DB_KEY = "aero_host_v45_pro";
+    const fmt = (n) => Number(n || 0).toLocaleString("ru-RU").replace(/,/g, " ") + " so'm";
+    const now = () => new Date().toTimeString().slice(0, 8);
+
+    function notify(txt, isErr = false) {
+      const box = document.getElementById("toasts");
+      const el = document.createElement("div");
+      el.className = "toast" + (isErr ? " err" : "");
+      el.textContent = txt;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2700);
+    }
+
+    const defaultData = () => ({
+      logged: false,
+      tab: "dash",
+      activeFile: "bot.py",
+      user: { id: 872614, name: "Bekhruz", tg: "@bhrz_x", balance: 120000, plan: "TURBO PRO", admin: true },
+      config: {
+        card: "8600 0000 0000 0000",
+        holder: "BEKHRUZ B.",
+        engine: "Python 3.12 · aiogram 3.15",
+        maintenance: false
+      },
+      plans: [
+        { id: "start", name: "START NVMe", ram: "512 MB RAM", cpu: "1 vCPU", bots: "2 ta bot", price: 15000 },
+        { id: "pro", name: "TURBO PRO", ram: "2 GB RAM", cpu: "2 vCPU", bots: "5 ta bot", price: 35000 },
+        { id: "ultra", name: "ULTRA CLOUD", ram: "4 GB RAM", cpu: "4 vCPU", bots: "Cheksiz", price: 65000 }
+      ],
+      bots: [
+        { id: 1, name: "AeroStarsBot", main: "bot.py", version: "Python 3.12 · aiogram 3.15 (Turbo)", status: "running", ram: "64 MB", uptime: "99.98%" },
+        { id: 2, name: "MafiaGameBot", main: "main.py", version: "Python 3.11 · aiogram 2.25", status: "running", ram: "84 MB", uptime: "99.95%" }
+      ],
+      templates: [
+        { id: "t1", icon: "⭐", name: "Stars & Premium Auto-Store", ver: "Python 3.12 · aiogram 3.15 (Turbo)", desc: "To'lov cheklari, balans, admin panel va WebApp ulangan tayyor do'kon bot." },
+        { id: "t2", icon: "📈", name: "SMM Nakrutka Panel Bot", ver: "Python 3.12 · aiogram 3.15 (Turbo)", desc: "API orqali obunachi, layk va ko'rishlarni avtomat sotuvchi bot." },
+        { id: "t3", icon: "🎭", name: "Telegram Mafia & Viktorina", ver: "Python 3.11 · aiogram 2.25", desc: "Guruhlar uchun ko'p o'yinli Mafia, Bunker va Krokodil boti." },
+        { id: "t4", icon: "📥", name: "Instagram & TikTok Downloader", ver: "Python 3.12 · pyTelegramBotAPI 4.23", desc: "Suv belgisiz video va audio yuklab beruvchi tezkor bot." }
+      ],
+      files: {
+        "bot.py": `import asyncio\nfrom aiogram import Bot, Dispatcher\nfrom aiogram.filters import CommandStart\nfrom aiogram.types import Message\n\nBOT_TOKEN = "9073162270:AAHH-ifmxECwMuqXBHGaIm90Jp0vwm_Jn24"\nbot = Bot(token=BOT_TOKEN)\ndp = Dispatcher()\n\n@dp.message(CommandStart())\nasync def start(m: Message):\n    await m.answer("Salom! AERO HOST v4.5 serverida ishlayapman ⚡")\n\nasync def main():\n    await dp.start_polling(bot)\n\nif __name__ == "__main__":\n    asyncio.run(main())`,
+        "requirements.txt": `aiogram==3.15.0\naiohttp==3.10.10\nuvloop==0.21.0`,
+        "config.py": `ADMIN_ID = 8726141396\nWEB_APP_URL = "https://bburxonovich777-sudo.github.io/Gaz/"`
+      },
+      envs: [
+        { k: "BOT_TOKEN", v: "9073162270:AAHH-ifmxECwMuqXBHGaIm90Jp0vwm_Jn24" },
+        { k: "ADMIN_ID", v: "8726141396" }
+      ],
+      promos: [{ code: "HOST2026", amount: 15000, used: false }],
+      payments: [{ id: 101, user: "Bekhruz", amount: 50000, file: "uzum_chek.jpg", status: "pending" }],
+      logs: [
+        `[${now()}] [SYSTEM] AERO HOST v4.5 Turbo Engine ishga tushdi (3ms latency)`,
+        `[${now()}] [UVLOOP] Event-loop tezlashtirgich muvaffaqiyatli faollashtirildi`,
+        `[${now()}] [BOT #1] AeroStarsBot polling faol — tayyor`
+      ]
+    });
+
+    let state = (() => {
+      try {
+        const s = localStorage.getItem(DB_KEY);
+        return s ? { ...defaultData(), ...JSON.parse(s) } : defaultData();
+      } catch { return defaultData(); }
+    })();
+
+    const save = () => localStorage.setItem(DB_KEY, JSON.stringify(state));
+
+    if (window.Telegram?.WebApp) {
+      const tgApp = window.Telegram.WebApp;
+      tgApp.ready();
+      tgApp.expand();
+      if (tgApp.initDataUnsafe?.user) {
+        const u = tgApp.initDataUnsafe.user;
+        state.user.name = u.first_name || "Bekhruz";
+        if (u.username) state.user.tg = "@" + u.username;
+      }
+    }
+
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.user.name = document.getElementById("in-name").value.trim() || "Bekhruz";
+      state.user.tg = document.getElementById("in-tg").value.trim() || "@bhrz_x";
+      state.logged = true;
+      save();
+      boot();
+      notify("⚡ AERO HOST v4.5 paneliga xush kelibsiz!");
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      state.logged = false;
+      save();
+      document.getElementById("screen-app").classList.add("hidden");
+      document.getElementById("screen-auth").classList.remove("hidden");
+    });
+
+    function boot() {
+      if (!state.logged) return;
+      document.getElementById("screen-auth").classList.add("hidden");
+      document.getElementById("screen-app").classList.remove("hidden");
+      switchTab(state.tab || "dash");
+    }
+
+    window.switchTab = function(t) {
+      state.tab = t;
+      save();
+      document.querySelectorAll(".tab-sec").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tab-" + t)?.classList.remove("hidden");
+      document.querySelectorAll(".m-btn, .dock-btn").forEach(b => b.classList.toggle("active", b.dataset.go === t));
+      render();
+    };
+
+    document.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.go)));
+
+    function render() {
+      document.getElementById("top-bal").textContent = fmt(state.user.balance);
+      document.getElementById("top-user").textContent = state.user.name;
+      document.getElementById("top-engine").textContent = "Runtime: " + state.config.engine;
+      document.getElementById("maint-banner").classList.toggle("hidden", !state.config.maintenance);
+
+      const activeCnt = state.bots.filter(b => b.status === "running").length;
+      document.getElementById("kpi-bots").textContent = `${activeCnt} / ${state.bots.length}`;
+      document.getElementById("kpi-plan").textContent = state.user.plan;
+
+      const botRow = (b) => `
+        <div class="bot-item">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+              <strong style="font-size:15px;">${b.name}</strong>
+              <span class="tag ${b.status === 'running' ? 'tag-run' : 'tag-stop'}">${b.status === 'running' ? '● ONLINE' : '■ STOPPED'}</span>
+              <span class="tag tag-ver mono">${b.version}</span>
+            </div>
+            <div class="mono" style="font-size:11.5px;color:var(--sub);">Fayl: ${b.main} · RAM: ${b.ram} · Uptime: ${b.uptime}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-glass btn-xs" onclick="changeBotVer(${b.id})">🔄 Versiya</button>
+            <button class="btn btn-blue btn-xs" onclick="restartBot(${b.id})">⚡ Restart</button>
+            <button class="btn ${b.status === 'running' ? 'btn-ok' : 'btn-glass'} btn-xs" onclick="toggleBot(${b.id})">
+              ${b.status === 'running' ? 'Stop' : 'Start'}
+            </button>
+            <button class="btn btn-danger btn-xs" onclick="delBot(${b.id})">🗑</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("dash-bot-list").innerHTML = state.bots.map(botRow).join("") || `<p style="color:var(--dim);font-size:13px;">Botlar yo‘q.</p>`;
+      document.getElementById("full-bot-list").innerHTML = state.bots.map(botRow).join("") || `<p style="color:var(--dim);font-size:13px;">Hali bot qo‘shilmagan.</p>`;
+
+      // Shablonlar
+      document.getElementById("tpl-grid").innerHTML = state.templates.map(t => `
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:26px;">${t.icon}</span>
+              <span class="tag tag-ver mono">${t.ver}</span>
+            </div>
+            <h3 style="font-size:16px;margin-bottom:6px;">${t.name}</h3>
+            <p style="font-size:12.5px;color:var(--sub);line-height:1.5;">${t.desc}</p>
+          </div>
+          <button class="btn btn-blue btn-xs" onclick="installTpl('${t.id}')">⚡ 1-Klik O‘rnatish</button>
+        </div>
+      `).join("");
+
+      // Fayllar
+      const fnames = Object.keys(state.files);
+      if (!state.files[state.activeFile]) state.activeFile = fnames[0] || "bot.py";
+      document.getElementById("file-list").innerHTML = fnames.map(fn => `
+        <div class="bot-item" style="cursor:pointer;${fn === state.activeFile ? 'border-color:var(--sky);' : ''}" onclick="openFile('${fn}')">
+          <span class="mono" style="font-size:13px;">📄 ${fn}</span>
+          <span style="font-size:11px;color:var(--dim);">${state.files[fn].length} B</span>
+        </div>
+      `).join("");
+      document.getElementById("editing-filename").textContent = state.activeFile;
+      document.getElementById("code-editor").value = state.files[state.activeFile] || "";
+
+      // ENV
+      document.getElementById("env-list").innerHTML = state.envs.map((e, i) => `
+        <div class="bot-item">
+          <div class="mono" style="font-size:12px;"><strong style="color:var(--sky);">${e.k}</strong> = ${e.v.slice(0, 18)}***</div>
+          <button class="btn btn-danger btn-xs" onclick="delEnv(${i})">✕</button>
+        </div>
+      `).join("");
+
+      // Terminal
+      const term = document.getElementById("terminal-out");
+      term.textContent = state.logs.join("\n");
+      term.scrollTop = term.scrollHeight;
+
+      // Tariflar
+      document.getElementById("plans-grid").innerHTML = state.plans.map(p => `
+        <div class="plan-card ${state.user.plan === p.name ? 'active-plan' : ''}">
+          <div>
+            <span class="tag tag-ver">${p.cpu} · ${p.ram} · ${p.bots}</span>
+            <h3 style="font-size:19px;margin:10px 0 6px;">${p.name}</h3>
+            <p style="font-size:12.5px;color:var(--sub);">Cheksiz trafik, avtomatik restart va tezkor NVMe disk.</p>
+          </div>
+          <div>
+            <div class="mono" style="font-size:19px;font-weight:800;color:var(--sky);margin-bottom:10px;">${fmt(p.price)} / oy</div>
+            <button class="btn ${state.user.plan === p.name ? 'btn-glass' : 'btn-blue'}" style="width:100%;" onclick="buyPlan('${p.id}')">
+              ${state.user.plan === p.name ? '✅ Faol tarif' : '⚡ Tanlash'}
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      // Wallet & Admin
+      document.getElementById("w-card").textContent = state.config.card;
+      document.getElementById("w-holder").textContent = state.config.holder;
+      document.getElementById("ref-inp").value = `${location.origin}${location.pathname}?ref=${state.user.id}`;
+      document.getElementById("adm-card").value = state.config.card;
+      document.getElementById("adm-holder").value = state.config.holder;
+      document.getElementById("adm-eng").value = state.config.engine;
+
+      document.getElementById("adm-pay-list").innerHTML = state.payments.map(p => `
+        <div class="bot-item">
+          <div>
+            <strong>${p.user}</strong> — <span class="mono" style="color:var(--sky);">${fmt(p.amount)}</span>
+            <div style="font-size:11px;color:var(--dim);">${p.file} · ${p.status}</div>
+          </div>
+          ${p.status === 'pending' ? `
+            <div style="display:flex;gap:5px;">
+              <button class="btn btn-blue btn-xs" onclick="approvePay(${p.id})">✅</button>
+              <button class="btn btn-danger btn-xs" onclick="rejectPay(${p.id})">✕</button>
+            </div>
+          ` : '✓'}
+        </div>
+      `).join("");
+    }
+
+    // Amallar
+    window.toggleBot = (id) => {
+      const b = state.bots.find(x => x.id === id);
+      if (!b) return;
+      b.status = b.status === "running" ? "stopped" : "running";
+      state.logs.push(`[${now()}] [BOT #${b.id}] ${b.name} → ${b.status.toUpperCase()}`);
+      save(); render();
+      notify(`${b.name}: ${b.status === "running" ? "Ishga tushdi" : "To‘xtatildi"}`);
+    };
+
+    window.restartBot = (id) => {
+      const b = state.bots.find(x => x.id === id);
+      if (!b) return;
+      b.status = "running";
+      state.logs.push(`[${now()}] [RESTART] ${b.name} (${b.version}) 0.3s da qayta yuklandi`);
+      save(); render();
+      notify(`⚡ ${b.name} qayta yuklandi!`);
+    };
+
+    window.restartAllBots = () => {
+      state.bots.forEach(b => b.status = "running");
+      state.logs.push(`[${now()}] [SYSTEM] Barcha botlar tezkor qayta yuklandi!`);
+      save(); render();
+      notify("🔄 Barcha botlar qayta ishga tushirildi!");
+    };
+
+    window.delBot = (id) => {
+      state.bots = state.bots.filter(x => x.id !== id);
+      save(); render();
+      notify("🗑 Bot o‘chirildi");
+    };
+
+    window.changeBotVer = (id) => {
+      const b = state.bots.find(x => x.id === id);
+      if (!b) return;
+      const versions = [
+        "Python 3.12 · aiogram 3.15 (Turbo)",
+        "Python 3.11 · aiogram 2.25",
+        "Python 3.12 · pyTelegramBotAPI 4.23",
+        "Python 3.12 · Telethon 1.37",
+        "Node.js 22 LTS · GrammY 1.30"
+      ];
+      b.version = versions[(versions.indexOf(b.version) + 1) % versions.length];
+      state.logs.push(`[${now()}] [VERSION] ${b.name} → ${b.version}`);
+      save(); render();
+      notify(`🔄 Versiya: ${b.version}`);
+    };
+
+    document.getElementById("deploy-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (state.config.maintenance) return notify("🔧 Texnik ishlar rejimi yoqilgan!", true);
+      const name = document.getElementById("b-name").value.trim();
+      const version = document.getElementById("b-ver").value;
+      const main = document.getElementById("b-main").value.trim() || "bot.py";
+      const id = state.bots.length ? Math.max(...state.bots.map(x => x.id)) + 1 : 1;
+      state.bots.unshift({ id, name, main, version, status: "running", ram: "52 MB", uptime: "100%" });
+      state.logs.push(`[${now()}] [DEPLOY] ${name} (${version}) serverga o‘rnatildi!`);
+      save(); e.target.reset(); switchTab("bots");
+      notify(`🚀 ${name} ishga tushirildi!`);
+    });
+
+    window.installTpl = (tid) => {
+      const t = state.templates.find(x => x.id === tid);
+      if (!t) return;
+      const id = state.bots.length ? Math.max(...state.bots.map(x => x.id)) + 1 : 1;
+      state.bots.unshift({ id, name: t.name.split(" ")[0] + "Bot", main: "bot.py", version: t.ver, status: "running", ram: "58 MB", uptime: "100%" });
+      state.logs.push(`[${now()}] [TEMPLATE] "${t.name}" 1-klik orqali deploy qilindi!`);
+      save(); switchTab("bots");
+      notify(`📦 ${t.name} o‘rnatildi!`);
+    };
+
+    window.openFile = (fn) => {
+      state.activeFile = fn;
+      save(); render();
+    };
+
+    document.getElementById("save-file-btn").addEventListener("click", () => {
+      state.files[state.activeFile] = document.getElementById("code-editor").value;
+      state.logs.push(`[${now()}] [FILE] ${state.activeFile} saqlandi va bot qayta yuklandi.`);
+      save(); render();
+      notify(`💾 ${state.activeFile} saqlandi!`);
+    });
+
+    document.getElementById("new-file-btn").addEventListener("click", () => {
+      const fn = prompt("Yangi fayl nomi (masalan: handlers.py):", "handlers.py");
+      if (!fn) return;
+      state.files[fn.trim()] = "# Yangi fayl\n";
+      state.activeFile = fn.trim();
+      save(); render();
+    });
+
+    document.getElementById("env-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const k = document.getElementById("env-k").value.trim().toUpperCase();
+      const v = document.getElementById("env-v").value.trim();
+      state.envs.push({ k, v });
+      save(); e.target.reset(); render();
+      notify(`🔐 ${k} qo‘shildi`);
+    });
+
+    window.delEnv = (idx) => {
+      state.envs.splice(idx, 1);
+      save(); render();
+    };
+
+    window.runQuickCmd = (cmd) => {
+      state.logs.push(`$ ${cmd}`);
+      state.logs.push(`[OK] Bajarildi (14ms).`);
+      save(); render();
+    };
+
+    document.getElementById("cmd-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cmd = document.getElementById("cmd-inp").value.trim();
+      if (!cmd) return;
+      runQuickCmd(cmd);
+      document.getElementById("cmd-inp").value = "";
+    });
+
+    document.getElementById("clear-log-btn").addEventListener("click", () => {
+      state.logs = [`[${now()}] Konsol tozalandi.`];
+      save(); render();
+    });
+
+    window.buyPlan = (pid) => {
+      const p = state.plans.find(x => x.id === pid);
+      if (!p) return;
+      if (state.user.balance < p.price) return notify("❌ Balansda mablag‘ yetarli emas!", true);
+      state.user.balance -= p.price;
+      state.user.plan = p.name;
+      save(); render();
+      notify(`💎 ${p.name} tarifi faollashtirildi!`);
+    };
+
+    document.getElementById("copy-card").addEventListener("click", () => {
+      navigator.clipboard?.writeText(state.config.card.replace(/\s+/g, ""));
+      notify("📋 Karta raqami nusxalandi");
+    });
+
+    document.getElementById("copy-ref").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("ref-inp").value);
+      notify("📋 Referal havola nusxalandi");
+    });
+
+    document.getElementById("pay-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const amount = Number(document.getElementById("pay-sum").value);
+      const file = document.getElementById("pay-file").files[0]?.name || "chek.jpg";
+      if (amount < 5000) return notify("Minimal 5 000 so'm", true);
+      state.payments.unshift({ id: Date.now() % 10000, user: state.user.name, amount, file, status: "pending" });
+      save(); e.target.reset(); render();
+      notify("✅ Chek yuborildi!");
+    });
+
+    document.getElementById("promo-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = document.getElementById("promo-inp").value.trim().toUpperCase();
+      const pr = state.promos.find(x => x.code === code && !x.used);
+      if (!pr) return notify("❌ Promo-kod noto‘g‘ri yoki ishlatilgan!", true);
+      pr.used = true;
+      state.user.balance += pr.amount;
+      save(); e.target.reset(); render();
+      notify(`🎉 +${fmt(pr.amount)} balansga qo‘shildi!`);
+    });
+
+    document.getElementById("save-adm-cfg").addEventListener("click", () => {
+      state.config.card = document.getElementById("adm-card").value.trim();
+      state.config.holder = document.getElementById("adm-holder").value.trim();
+      state.config.engine = document.getElementById("adm-eng").value.trim();
+      save(); render();
+      notify("✅ Sozlamalar saqlandi!");
+    });
+
+    document.getElementById("tog-maint").addEventListener("click", () => {
+      state.config.maintenance = !state.config.maintenance;
+      save(); render();
+      notify("Texnik ishlar: " + (state.config.maintenance ? "YONIQ" : "O‘CHIQ"));
+    });
+
+    window.approvePay = (id) => {
+      const p = state.payments.find(x => x.id === id);
+      if (!p || p.status !== "pending") return;
+      p.status = "approved";
+      state.user.balance += p.amount;
+      save(); render();
+      notify(`✅ +${fmt(p.amount)} balansga qo‘shildi!`);
+    };
+
+    window.rejectPay = (id) => {
+      const p = state.payments.find(x => x.id === id);
+      if (!p || p.status !== "pending") return;
+      p.status = "rejected";
+      save(); render();
+      notify("❌ Chek rad etildi");
+    };
+
+    boot();
+  </script>
+</body>
+</html>
